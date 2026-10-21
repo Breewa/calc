@@ -1,3 +1,5 @@
+#!/bin/bash
+
 touch /tmp/caminho & echo "/home/$(whoami)" > /tmp/caminho
 touch /tmp/calc-calc & echo "$1" > /tmp/calc-calc
 /usr/libexec/calculadora
