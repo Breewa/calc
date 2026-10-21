@@ -35,10 +35,8 @@ int main()
 		numero++;
 	}
 	caminho[i] = '\0';
-	caminho = realloc(caminho, numero + 11);
-	strcat(caminho, "/.calc-calc");
 
-	FILE *ficheiro = fopen(caminho, "r");
+	FILE *ficheiro = fopen("/tmp/calc-calc", "r");
 	i = 0;
 
 	while (fgets(leitor, 2, ficheiro) != NULL)
