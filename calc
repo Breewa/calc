@@ -1,7 +1,5 @@
-touch /tmp/caminho
-touch /home/$(whoami)/.calc-calc
-echo "/home/$(whoami)" > /tmp/caminho
-echo "$1" > /home/$(whoami)/.calc-calc
+touch /tmp/caminho & echo "/home/$(whoami)" > /tmp/caminho
+touch /tmp/calc-calc & echo "$1" > /tmp/calc-calc
 /usr/libexec/calculadora
 rm /tmp/caminho
-rm /home/$(whoami)/.calc-calc
+rm /tmp/.calc-calc
