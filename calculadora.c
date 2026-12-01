@@ -19,8 +19,25 @@ int main(int argc, char* argv[])
 	bool menosb = false;
 	bool inicial = true;
 	bool ponto = false;
-	
-	if (argc <= 1) {printf("Error, accout not specified\n"); return 1;}
+
+	if (argc == 1)
+	{
+		printf("This calculator can only do 1 calculation per time\n");
+		printf("+ -> for additions\n- -> for subtractions\n* -> for multiplications\n/ -> for divisions\n\n");
+		printf("This calculator can also conver gib to gig and vice versa\nto do it just write the number you\nwant to convert and write -gig or -gib\n");
+		printf("For example: 'calc 500-gig' this will convert 500 gibibytes to gigabytes and you can do the same with gigabytes doing '500-gib'\n");
+		return 0;
+	}
+
+	if (argc == 2 && strcmp(argv[1], "--help") == 0)
+	{
+		printf("This calculator can only do 1 calculation per time\n");
+		printf("+ -> for additions\n- -> for subtractions\n* -> for multiplications\n/ -> for divisions\n\n");
+		printf("This calculator can also conver gib to gig and vice versa\nto do it just write the number you want to convert and write -gig or -gib\n");
+		printf("For example: 'calc 500-gig' this will convert 500 gibibytes to gigabytes and you can do the same with gigabytes doing '500-gib'\n");
+		return 0;
+	}
+
 	leitor[3] = '\0';
 
 	while (1)
