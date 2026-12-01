@@ -1,152 +1,199 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include <string.h>
 #include <stdbool.h>
 
-int main()
+int main(int argc, char* argv[])
 {
-	bool primeiro = true;
-	bool menos = false;
-	bool boolsimbolo = false;
-	bool valorb = false;
-	bool valora = true;
-	char leitor[2];
-	char *caminho = malloc(1);
-	char simbolo = '\0';
-	char simbolob = '\0';
-	int i = 0;
-	int numero = 1;
-	int valor = 10;
-	int valororiginal = 0;
 	double a = 0;
 	double b = 0;
 	double resultado = 0;
-	FILE *caminhoficheiro = fopen("/tmp/caminho", "r");
+	int i = 1;
+	int ii = 0;
+	double valor;
+	int divisor = 10;
+	int loop = 0;
+	char simbolo;
+	bool menos = false;
+	bool menosb = false;
+	bool inicial = true;
+	bool ponto = false;
+	
+	if (argc <= 1) {printf("Error, accout not specified\n"); return 1;}
 
-	while (fgets(leitor, 2, caminhoficheiro) != NULL)
+	printf("a\n");
+	while (1)
 	{
-		if (leitor[0] == '\n')
+		if (i > argc)
 		{
-			continue;
-		}
-		caminho = realloc(caminho, numero + 1);
-		caminho[i] = leitor[0];
-		i++;
-		numero++;
-	}
-	caminho[i] = '\0';
-
-	FILE *ficheiro = fopen("/tmp/calc-calc", "r");
-	i = 0;
-
-	while (fgets(leitor, 2, ficheiro) != NULL)
-	{
-
-		if (boolsimbolo == true && leitor[0] >=48 && leitor[0] <= 57)
-		{
-			valorb = true;
-			valora = false;
-			boolsimbolo = false;
+			printf("Error, invalid\n");
+			return 1;
 		}
 
-		if (leitor[0] == '\n')
+		if (argv[i][ii] == '\0')
 		{
-			continue;
-		}
-		
-		if (menos == true && leitor[0] == '-')
-		{
-			menos = false;
+			i++;
+			ii = 0;
 			continue;
 		}
 
-		if (primeiro == true && leitor[0] == '-')
+		if (!inicial && argv[i][ii] == '.')
+		{
+			ponto = true;
+			ii++;
+			continue;
+		}
+
+		if (inicial && !menos && argv[i][ii] == '-')
 		{
 			menos = true;
+			ii++;
 			continue;
 		}
 
-		if (valora == true && leitor[0] >= 48 && leitor[0] <= 57)
+		if (inicial && menos && argv[i][ii] == '-')
 		{
-			primeiro = false;
-			a = a * valor;
-			valor = atoi(leitor);
-			a = a + valor;
-			valor = 10;
+			menos = false;
+			ii++;
+			continue;
 		}
 
-		if (valorb == true && leitor[0] >= 48 && leitor[0] <= 57)
+		if (!inicial && (argv[i][ii] == '+' || argv[i][ii] == '-' || argv[i][ii] == '*' || argv[i][ii] == '/'))
 		{
-			b = b * valor;
-			valor = atoi(leitor);
+			simbolo = argv[i][ii];
+			ii++;
+			break;
+		}
+
+		if (argv[i][ii] >= '0' && argv[i][ii] <= '9')
+		{
+			if (ponto)
+			{
+				valor = argv[i][ii] - '0';
+				valor = valor / divisor;
+				a = a + valor;
+				divisor = divisor * 10;
+				ii++;
+			}
+
+			if (!ponto)
+			{
+				inicial = false;
+				valor = argv[i][ii] - '0';
+				a = a * 10;
+				a = a + valor;
+				ii++;
+			}
+			continue;
+		}
+
+		printf("Error, inválid\n");
+		return 1;
+	}
+
+	inicial = true;
+	ponto = false;
+	divisor = 10;
+	while (1)
+	{
+		if (argv[i][ii] == '\0')
+		{
+			printf("Error, invalid\n");
+			return 1;
+		}
+
+		if (i > argc)
+		{
+			i++;
+			ii = 0;
+			continue;
+		}
+
+		if (!menosb && argv[i][ii] == '-')
+		{
+			menosb = true;
+			ii++;
+			continue;
+		}
+		
+		if (menosb && argv[i][ii] == '-')
+		{
+			menosb = false;
+			ii++;
+			continue;
+		}
+
+		if ((simbolo == '-' || simbolo == '+') && (argv[i][ii] == '*' || argv[i][ii] == '/'))
+		{
+			printf("Error, invalid\n");
+			return 1;
+		}
+
+		if ((simbolo == '*' || simbolo == '/') && argv[i][ii] == simbolo)
+		{
+			printf("Error, invalid\n");
+			return 1;
+		}
+
+		if (argv[i][ii] >= '0' && argv[i][ii] <= '9')
+		{
+			valor = argv[i][ii] - '0';
+			b = b * 10;
 			b = b + valor;
-			valor = 10;
-		}
-		
-		if (simbolo == '-' && leitor[0] == '-')
-		{
-			simbolo = '+';
-			continue;
+			ii++;
+			break;
 		}
 
-		if (simbolo == '+' && leitor[0] == '-')
-		{
-			simbolo = '-';
-			continue;
-		}
-
-		if (simbolo == '*' && leitor[0] == '-' || simbolo == '/' && leitor[0] == '-')
-		{
-			simbolob = '-';
-			continue;
-		}
-		
-		if (simbolob == '/')
-		{
-			printf("erro carateres inválidos");
-			system("pkill calc");
-		}
-
-		if (simbolob == '*')
-		{
-			printf("erro carateres inválidos");
-			system("pkill calc");
-		}
-		
-		if (simbolob == '-' && leitor[0] == '-')
-		{
-			simbolob = '+';
-			continue;
-		}
-
-		if (simbolob == '+' && leitor[0] == '-')
-		{
-			simbolob = '-';
-			continue;
-		}
-
-		if (primeiro == false && leitor[0] == '+' || primeiro == false && leitor[0] == '-' || 
-		primeiro == false && leitor[0] == '/' || primeiro == false && leitor[0] == '*')
-		{
-			simbolo = leitor[0];
-			boolsimbolo = true;
-		}
-	}
-	
-	if (menos == true)
-	{
-		a = a * -1;
+		printf("Error, invalid\n");
+		return 1;
 	}
 
-	if (simbolob == '-')
-	{
-		b = b * -1;
-	}
+		while (i < argc)
+		{
 
-	if (simbolo == '+') {resultado = a + b;}
-	if (simbolo == '-') {resultado = a - b;}
-	if (simbolo == '/') {resultado = a / b;}
-	if (simbolo == '*') {resultado = a * b;}
-	printf("%lf\n", resultado);
-	return 0;
+			if (argv[i][ii] == '\0')
+			{
+				i++;
+				ii = 0;
+				continue;
+			}
+
+			if (!inicial && argv[i][ii] == '.')
+			{
+				ponto = true;
+				ii++;
+				continue;
+			}
+
+			if (argv[i][ii] >= '0' && argv[i][ii] <= '9')
+			{
+				if (ponto)
+				{
+					valor = argv[i][ii] - '0';
+					valor = valor / divisor;
+					b = b + valor;
+					divisor = divisor * 10;
+					ii++;
+				}
+
+				if (!ponto)
+				{
+					inicial = false;
+					valor = argv[i][ii] - '0';
+					b = b * 10;
+					b = b + valor;
+					ii++;
+				}
+				continue;
+			}
+
+			printf("Error, invalid\n");
+			return 1;
+		}
+
+		if (simbolo == '+') {resultado = a + b;}
+		if (simbolo == '-') {resultado = a - b;}
+		if (simbolo == '*') {resultado = a * b;}
+		if (simbolo == '/') {resultado = a / b;}
+		printf("%g\n", resultado);
+		return 0;	
 }
