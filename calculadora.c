@@ -20,7 +20,6 @@ int main(int argc, char* argv[])
 	
 	if (argc <= 1) {printf("Error, accout not specified\n"); return 1;}
 
-	printf("a\n");
 	while (1)
 	{
 		if (i > argc)
