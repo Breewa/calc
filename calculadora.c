@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 #include <stdbool.h>
 
 int main(int argc, char* argv[])
@@ -7,22 +8,24 @@ int main(int argc, char* argv[])
 	double a = 0;
 	double b = 0;
 	double resultado = 0;
+	double valor;
 	int i = 1;
 	int ii = 0;
-	double valor;
-	int divisor = 10;
 	int loop = 0;
+	long divisor = 10;
 	char simbolo;
+	char leitor[4];
 	bool menos = false;
 	bool menosb = false;
 	bool inicial = true;
 	bool ponto = false;
 	
 	if (argc <= 1) {printf("Error, accout not specified\n"); return 1;}
+	leitor[3] = '\0';
 
 	while (1)
 	{
-		if (i > argc)
+		if (i >= argc)
 		{
 			printf("Error, invalid\n");
 			return 1;
@@ -96,15 +99,63 @@ int main(int argc, char* argv[])
 	{
 		if (argv[i][ii] == '\0')
 		{
-			printf("Error, invalid\n");
-			return 1;
+			i++;
+			ii = 0;
+			continue;
 		}
 
-		if (i > argc)
+		if (i >= argc)
 		{
 			i++;
 			ii = 0;
 			continue;
+		}
+
+		if (simbolo == '-' && (argv[i][ii] == 'G' || argv[i][ii] == 'g'))
+		{
+			valor = 0;
+			while (valor != 3)
+			{
+				if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
+				{
+					argv[i][ii] = argv[i][ii] - 32;
+				}
+				
+				if (loop < 3) {leitor[loop] = argv[i][ii];}
+				loop++;
+				valor++;
+				ii++;
+			}
+			
+			if (strcmp(leitor, "GIB") == 0)
+			{
+				resultado = a / 1.073741824;
+				if (argv[i][ii] != '\0')
+				{
+					printf("Error, invalid\n");
+					return 1;
+				}
+				else
+				{
+					printf("%fGib\n", resultado);
+					return 0;
+				}
+			}
+
+			if (strcmp(leitor, "GIG") == 0)
+			{
+				resultado = a * 1.073741824;
+				if (argv[i][ii] != '\0')
+				{
+					printf("Error, invalid\n");
+					return 1;
+				}
+				else
+				{
+					printf("%fGig\n", resultado);
+					return 0;
+				}
+			}
 		}
 
 		if (!menosb && argv[i][ii] == '-')
