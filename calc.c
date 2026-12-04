@@ -9,23 +9,23 @@ int main(int argc, char* argv[])
 	double b = 0;
 	double resultado = 0;
 	double valor;
+	double divisor = 10;
 	int i = 1;
 	int ii = 0;
 	int loop = 0;
-	long divisor = 10;
 	char simbolo;
-	char leitor[4];
+	char leitor[6];
+	char Sleitor[6];
 	bool menos = false;
 	bool menosb = false;
 	bool inicial = true;
 	bool ponto = false;
+	bool pc = false;
+	bool metricas = false;
 
 	if (argc == 1)
 	{
-		printf("This calculator can only do 1 calculation per time\n");
-		printf("+ -> for additions\n- -> for subtractions\n* -> for multiplications\n/ -> for divisions\n\n");
-		printf("This calculator can also conver gib to gig and vice versa\nto do it just write the number you\nwant to convert and write -gig or -gib\n");
-		printf("For example: 'calc 500-gig' this will convert 500 gibibytes to gigabytes and you can do the same with gigabytes doing '500-gib'\n");
+		printf("Type 'calc --help' for details\n");
 		return 0;
 	}
 
@@ -105,7 +105,148 @@ int main(int argc, char* argv[])
 			continue;
 		}
 
-		printf("Error, inválid\n");
+		if (!inicial && argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
+		{
+			valor = 0;
+			loop = 0;
+			while (valor != 3)
+			{
+				if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z') {argv[i][ii] = argv[i][ii] - 32;}
+				leitor[loop] = argv[i][ii];
+				ii++;
+				if (argv[i][ii] == '\0')
+				{
+					printf("Error, invalid\n");
+					return 1;
+				}
+				if (loop < 2) {loop++;}
+				valor++;
+			}
+			leitor[loop+1] = '\0';
+
+			if (strcmp(leitor, "GIB") == 0 || strcmp(leitor, "MIB") == 0 || strcmp(leitor, "TIB") == 0 || strcmp(leitor, "KIB") == 0)
+			{
+				pc = true;
+				simbolo = argv[i][ii];
+				if (simbolo != '-')
+				{
+					printf("Error, invalid\n");
+					return 1;
+				}
+				ii++;
+				break;
+			}
+
+			if (strcmp(leitor, "BYT") == 0)
+			{
+				pc = true;
+				valor = 0;
+				loop++;
+				while (valor != 2)
+				{
+					if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
+					{
+						argv[i][ii] = argv[i][ii] - 32;
+					}
+					if (argv[i][ii] == '\0')
+					{
+						printf("Error, invalid\n", leitor);
+						return 1;
+					}
+					leitor[loop] = argv[i][ii];
+					ii++;
+					valor++;
+					if (loop < 4) {loop++;}
+				}
+				leitor[loop+1] = '\0';
+
+				if (strcmp(leitor, "BYTES") == 0)
+				{
+					simbolo = argv[i][ii];
+					ii++;
+					if (simbolo != '-')
+					{
+						printf("Error, invalid\n");
+						return 1;
+					}
+					break;
+				}
+			}
+		}
+
+		if (!inicial && argv[i][ii] >= 'A' && argv[i][ii] <= 'Z')
+		{
+			valor = 0;
+			loop = 0;
+			while (valor != 3)
+			{
+				if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
+				{
+					argv[i][ii] = argv[i][ii] - 32;
+				}
+				if (argv[i][ii] == '\0')
+				{
+					printf("Error, invalid\n");
+					return 1;
+				}
+				leitor[loop] = argv[i][ii];
+				if (loop < 2) {loop++;}
+				valor++;
+				ii++;
+			}
+			leitor[loop+1] = '\0';
+			
+			if (strcmp(leitor, "GIB") == 0 || strcmp(leitor, "MIB") == 0 || strcmp(leitor, "TIB") == 0 || strcmp(leitor, "KIB") == 0)
+			{
+				pc = true;
+				simbolo = argv[i][ii];
+				if (simbolo != '-')
+				{
+					printf("Error, invalid\n");
+					return 1;
+				}
+				ii++;
+				break;
+			}
+
+			if (strcmp(leitor, "BYT") == 0)
+			{
+				pc = true;
+				valor = 0;
+				loop++;
+				while (valor != 2)
+				{
+					if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
+					{
+						argv[i][ii] = argv[i][ii] - 32;
+					}
+					if (argv[i][ii] == '\0')
+					{
+						printf("Error, invalid\n", leitor);
+						return 1;
+					}
+					leitor[loop] = argv[i][ii];
+					ii++;
+					valor++;
+					if (loop < 4) loop++;
+				}
+				leitor[loop+1] = '\0';
+				if (strcmp(leitor, "BYTES") == 0)
+				{
+					simbolo = argv[i][ii];
+					ii++;
+					if (simbolo != '-')
+					{
+						printf("Error, invalid\n",leitor,simbolo);
+						return 1;
+					}
+					break;
+				}
+			}
+
+		}
+
+		printf("Error, invalid\n");
 		return 1;
 	}
 
@@ -114,6 +255,265 @@ int main(int argc, char* argv[])
 	divisor = 10;
 	while (1)
 	{
+
+		if (pc)
+		{
+			valor = 0;
+			loop = 0;
+			while (valor != 3)
+			{
+				if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
+				{
+					argv[i][ii] = argv[i][ii] - 32;
+				}
+				if (argv[i][ii] == '\0')
+				{
+					printf("Error, invalid\n");
+					return 1;
+				}
+				Sleitor[loop] = argv[i][ii];
+				valor++;
+				if (loop < 2) loop++;
+				ii++;
+			}
+			Sleitor[loop+1] = '\0';
+
+			if (strcmp(Sleitor, "BYT") == 0)
+			{
+				valor = 0;
+				loop++;
+				while (valor != 2)
+				{
+					if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
+					{
+						argv[i][ii] = argv[i][ii] - 32;
+					}
+					if (argv[i][ii] == '\0')
+					{
+						printf("Error, invalid\n", Sleitor);
+						return 1;
+					}
+					Sleitor[loop] = argv[i][ii];
+					ii++;
+					valor++;
+					if (loop < 4) loop++;
+				}
+			}
+			Sleitor[loop+1] = '\0';
+			
+			if (strcmp(leitor, "BYTES") == 0)
+			{
+				if (strcmp(Sleitor, "BYTES") == 0)
+				{
+					resultado= a;
+					printf("%gBytes\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "KIB") == 0)
+				{
+					resultado = a / 1024;
+					printf("%gKib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "MIB") == 0)
+				{
+					resultado = a / 1048576;
+					printf("%gMib\n", resultado);
+					return 0;
+				}
+
+
+				if (strcmp(Sleitor, "GIB") == 0)
+				{
+					resultado = a / 1073741824;
+					printf("%gGib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "TIB") == 0)
+				{
+					resultado = a / 1099511627776;
+					printf("%gTib\n", resultado);
+					return 0;
+				}
+
+				printf("Error, invalid\n");
+				return 1;
+			}
+
+			if (strcmp(leitor, "KIB") == 0)
+			{
+				if (strcmp(Sleitor, "BYTES") == 0)
+				{
+					resultado = a * 1024;
+					printf("%gBytes\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "KIB") == 0)
+				{
+					resultado = a;
+					printf("%gKib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "MIB") == 0)
+				{
+					resultado = a / 1024;
+					printf("%gMib\n", resultado);
+					return 0;
+				}
+
+
+				if (strcmp(Sleitor, "GIB") == 0)
+				{
+					resultado = a / 1048576;
+					printf("%gGib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "TIB") == 0)
+				{
+					resultado = a / 1073741824;
+					printf("%gTib\n", resultado);
+					return 0;
+				}
+
+				printf("Error, invalid\n");
+				return 1;
+			}
+
+			if (strcmp(leitor, "MIB") == 0)
+			{
+				if (strcmp(Sleitor, "BYTES") == 0)
+				{
+					resultado = a * 1048576;
+					printf("%gBytes\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "KIB") == 0)
+				{
+					resultado = a * 1024;
+					printf("%gKib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "MIB") == 0)
+				{
+					resultado = a;
+					printf("%gMib\n", resultado);
+					return 0;
+				}
+
+
+				if (strcmp(Sleitor, "GIB") == 0)
+				{
+					resultado = a / 1024;
+					printf("%gGib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "TIB") == 0)
+				{
+					resultado = a / 1048576;
+					printf("%gTib\n", resultado);
+					return 0;
+				}
+
+				printf("Error, invalid\n");
+				return 1;
+			}
+
+			if (strcmp(leitor, "GIB") == 0)
+			{
+				if (strcmp(Sleitor, "BYTES") == 0)
+				{
+					resultado = a * 1073741824;
+					printf("%gBytes\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "KIB") == 0)
+				{
+					resultado = a * 1048576;
+					printf("%gKib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "MIB") == 0)
+				{
+					resultado = a * 1024;
+					printf("%gMib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "GIB") == 0)
+				{
+					resultado = a;
+					printf("%gGib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "TIB") == 0)
+				{
+					resultado = a / 1024;
+					printf("%gTib\n", resultado);
+					return 0;
+				}
+
+				printf("Error, invalid\n");
+				return 1;
+			}
+
+			if (strcmp(leitor, "TIB") == 0)
+			{
+				if (strcmp(Sleitor, "BYTES") == 0)
+				{
+					resultado = a * 1099511627776;
+					printf("%gBytes\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "KIB") == 0)
+				{
+					resultado = a * 1073741824;
+					printf("%gKib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "MIB") == 0)
+				{
+					resultado = a * 1048576;
+					printf("%gMib\n", resultado);
+					return 0;
+				}
+
+
+				if (strcmp(Sleitor, "GIB") == 0)
+				{
+					resultado = a * 1024;
+					printf("%gGib\n", resultado);
+					return 0;
+				}
+
+				if (strcmp(Sleitor, "TIB") == 0)
+				{
+					resultado = a;
+					printf("%gTib\n", resultado);
+					return 0;
+				}
+
+				printf("Error, invalid\n");
+				return 1;
+			}
+
+			printf("Error, invalid\n");
+			return 1;
+		}
+
 		if (argv[i][ii] == '\0')
 		{
 			i++;
@@ -127,61 +527,28 @@ int main(int argc, char* argv[])
 			ii = 0;
 			continue;
 		}
-
-		if (simbolo == '-' && (argv[i][ii] == 'G' || argv[i][ii] == 'g'))
+		
+		if (simbolo == '-' && argv[i][ii] == '-')
 		{
-			valor = 0;
-			while (valor != 3)
-			{
-				if (argv[i][ii] >= 'a' && argv[i][ii] <= 'z')
-				{
-					argv[i][ii] = argv[i][ii] - 32;
-				}
-				
-				if (loop < 3) {leitor[loop] = argv[i][ii];}
-				loop++;
-				valor++;
-				ii++;
-			}
-			
-			if (strcmp(leitor, "GIB") == 0)
-			{
-				resultado = a / 1.073741824;
-				if (argv[i][ii] != '\0')
-				{
-					printf("Error, invalid\n");
-					return 1;
-				}
-				else
-				{
-					printf("%fGib\n", resultado);
-					return 0;
-				}
-			}
-
-			if (strcmp(leitor, "GIG") == 0)
-			{
-				resultado = a * 1.073741824;
-				if (argv[i][ii] != '\0')
-				{
-					printf("Error, invalid\n");
-					return 1;
-				}
-				else
-				{
-					printf("%fGig\n", resultado);
-					return 0;
-				}
-			}
+			simbolo = '+';
+			ii++;
+			continue;
 		}
 
-		if (!menosb && argv[i][ii] == '-')
+		if (simbolo == '+' && argv[i][ii] == '-')
+		{
+			simbolo = '-';
+			ii++;
+			continue;
+		}
+
+		if ((simbolo == '*' || simbolo == '/') && argv[i][ii] == '-' && !menosb)
 		{
 			menosb = true;
 			ii++;
 			continue;
 		}
-		
+
 		if (menosb && argv[i][ii] == '-')
 		{
 			menosb = false;
@@ -207,6 +574,7 @@ int main(int argc, char* argv[])
 			b = b * 10;
 			b = b + valor;
 			ii++;
+			inicial = false;
 			break;
 		}
 
@@ -214,7 +582,7 @@ int main(int argc, char* argv[])
 		return 1;
 	}
 
-		while (i < argc)
+		while (i != argc)
 		{
 
 			if (argv[i][ii] == '\0')
@@ -257,6 +625,8 @@ int main(int argc, char* argv[])
 			return 1;
 		}
 
+		if (menos) {a = a * -1;}
+		if (menosb) {b = b * -1;}
 		if (simbolo == '+') {resultado = a + b;}
 		if (simbolo == '-') {resultado = a - b;}
 		if (simbolo == '*') {resultado = a * b;}
