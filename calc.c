@@ -150,7 +150,7 @@ int main(int argc, char* argv[])
 					}
 					if (argv[i][ii] == '\0')
 					{
-						printf("Error, invalid\n", leitor);
+						printf("Error, invalid\n");
 						return 1;
 					}
 					leitor[loop] = argv[i][ii];
@@ -222,7 +222,7 @@ int main(int argc, char* argv[])
 					}
 					if (argv[i][ii] == '\0')
 					{
-						printf("Error, invalid\n", leitor);
+						printf("Error, invalid\n");
 						return 1;
 					}
 					leitor[loop] = argv[i][ii];
@@ -237,7 +237,7 @@ int main(int argc, char* argv[])
 					ii++;
 					if (simbolo != '-')
 					{
-						printf("Error, invalid\n",leitor,simbolo);
+						printf("Error, invalid\n");
 						return 1;
 					}
 					break;
@@ -290,7 +290,7 @@ int main(int argc, char* argv[])
 					}
 					if (argv[i][ii] == '\0')
 					{
-						printf("Error, invalid\n", Sleitor);
+						printf("Error, invalid\n");
 						return 1;
 					}
 					Sleitor[loop] = argv[i][ii];
