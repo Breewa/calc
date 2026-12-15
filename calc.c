@@ -122,9 +122,11 @@ int main(int argc, char* argv[])
 				if (loop < 2) {loop++;}
 				valor++;
 			}
+
 			leitor[loop+1] = '\0';
 
-			if (strcmp(leitor, "GIB") == 0 || strcmp(leitor, "MIB") == 0 || strcmp(leitor, "TIB") == 0 || strcmp(leitor, "KIB") == 0)
+			if (strcmp(leitor, "BIT") == 0 || strcmp(leitor, "GIB") == 0 || strcmp(leitor, "MIB") == 0 || strcmp(leitor, "TIB") == 0 
+			    || strcmp(leitor, "KIB") == 0)
 			{
 				pc = true;
 				simbolo = argv[i][ii];
@@ -268,7 +270,7 @@ int main(int argc, char* argv[])
 				}
 				if (argv[i][ii] == '\0')
 				{
-					printf("Error, invalid\n");
+					printf("Error, invalidi aqui\n");
 					return 1;
 				}
 				Sleitor[loop] = argv[i][ii];
@@ -277,6 +279,20 @@ int main(int argc, char* argv[])
 				ii++;
 			}
 			Sleitor[loop+1] = '\0';
+			
+			if (strcmp(leitor, "BIT") == 0 && strcmp(Sleitor, "NUM") == 0)
+			{
+				valor = 0;
+				resultado = 1;
+				while (valor != a)
+				{
+					resultado = resultado * 2;
+					valor++;
+				}
+				resultado = resultado - 1;
+				printf("%g\n", resultado);
+				return 0;
+			}
 
 			if (strcmp(Sleitor, "BYT") == 0)
 			{
