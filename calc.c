@@ -198,7 +198,7 @@ int main(int argc, char* argv[])
 			}
 			leitor[loop+1] = '\0';
 			
-			if (strcmp(leitor, "GIB") == 0 || strcmp(leitor, "MIB") == 0 || strcmp(leitor, "TIB") == 0 || strcmp(leitor, "KIB") == 0)
+			if (strcmp(leitor, "BIT") == 0 || strcmp(leitor, "GIB") == 0 || strcmp(leitor, "MIB") == 0 || strcmp(leitor, "TIB") == 0 || strcmp(leitor, "KIB") == 0)
 			{
 				pc = true;
 				simbolo = argv[i][ii];
